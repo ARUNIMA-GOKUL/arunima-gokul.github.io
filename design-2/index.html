@@ -419,7 +419,6 @@ svg{display:block}
     <p class="rel">Daughter of</p>
     <p class="par">Mr. Udayakumar. A<br>&amp; Mrs. Sreeja. S</p>
     <p class="addr">Kalathil House, Thennilapuram, Alathur, Palakkad</p>
-    <a href="tel:+919633918710">☏ 96339 18710</a><br><a href="tel:+918848809650">☏ 88488 09650</a>
    </div>
    <div class="fam reveal">
     <svg class="lotus"><use href="#lotus"/></svg>
@@ -475,7 +474,7 @@ svg{display:block}
   </form>
   <svg class="wave reveal" viewBox="0 0 240 20" aria-hidden="true"><path d="M0 10C40 0 80 0 120 10s80 10 120 0" fill="none" stroke="currentColor"/><path d="M120 4c-3-4-9-1-6 3l6 5 6-5c3-4-3-7-6-3z" fill="currentColor"/></svg>
   <h3 class="h-script reveal" style="font-size:36px;margin-top:10px">Blessings &amp; Wishes</h3>
-  <div class="wish-list" id="wishList"><p class="empty">Your wishes will appear here and reach the family on WhatsApp.</p></div>
+  <div class="wish-list" id="wishList"><p class="empty">Your wishes will appear here.</p></div>
  </section>
 
  <section class="sec" id="thanks">
@@ -598,7 +597,7 @@ svg{display:block}
     var w=[]; try{ w=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(err){}
     w.unshift({n:n,t:t}); try{ localStorage.setItem(KEY, JSON.stringify(w.slice(0,20))); }catch(err){}
     render(); this.reset();
-    window.open('https://wa.me/919633918710?text='+encodeURIComponent('Wishes for Arunima & Gokul 💐\n\n'+t+'\n\n— '+n),'_blank');
+    var b=this.querySelector('button'); var o=b.innerHTML; b.textContent='Thank you! 💐'; setTimeout(function(){ b.innerHTML=o; },2200);
   });
 
   /* falling petals */

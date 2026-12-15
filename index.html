@@ -1048,6 +1048,20 @@ main.is-visible{ opacity:1; transition:opacity 1.2s var(--ease-soft); }
 .btn-cal{ margin-left:8px; background:transparent !important; }
 .fam-phone{ color:var(--gold-deep); text-decoration:none; font-size:14px; letter-spacing:.04em; }
 @media (max-width:380px){ .btn-cal{ margin-left:0; margin-top:10px; } }
+.wish-lede{ margin-top:14px; font-family:var(--font-display); font-style:italic; font-size:19px; line-height:1.5; }
+.wish-form{ display:flex; flex-direction:column; gap:12px; max-width:340px; margin:26px auto 0; }
+.wish-field{ display:flex; align-items:center; gap:10px; padding:13px 16px; background:rgba(255,250,238,.85); border:1px solid rgba(181,138,58,.45); border-radius:4px; color:var(--gold-deep); text-align:left; }
+.wish-field input, .wish-field textarea{ flex:1; border:0; outline:none; background:transparent; resize:none; font-family:var(--font-display); font-size:18px; color:var(--brown); }
+.wish-field input::placeholder, .wish-field textarea::placeholder{ color:#9b8466; font-style:italic; }
+.wish-send{ align-self:center; margin-top:8px; background:var(--deep-green); color:var(--jasmine); border-color:var(--deep-green); }
+.wish-list-title{ font-size:clamp(24px,6vw,30px); margin-top:14px; }
+.wish-list{ max-width:340px; margin:18px auto 0; display:flex; flex-direction:column; gap:10px; text-align:left; }
+.wish{ display:flex; gap:12px; padding:12px 14px; background:rgba(255,250,238,.85); border:1px solid rgba(181,138,58,.3); border-radius:4px; }
+.wish-av{ flex:0 0 34px; height:34px; border-radius:50%; background:#efe2c4; color:var(--gold-deep); display:grid; place-items:center; font-weight:600; }
+.wish b{ display:block; font-family:var(--font-display); font-size:18px; color:var(--deep-green); }
+.wish p{ font-size:14px; line-height:1.45; color:var(--brown); }
+.wish-empty{ text-align:center; font-family:var(--font-display); font-style:italic; font-size:17px; color:var(--gold-deep); }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 </style>
 </head>
 <body class="intro-active">
@@ -1191,7 +1205,6 @@ main.is-visible{ opacity:1; transition:opacity 1.2s var(--ease-soft); }
           <div class="who">Bride's Family</div>
           <div class="parents">Daughter of Mr. Udayakumar. A<br>&amp; Mrs. Sreeja. S</div>
           <div class="place">Kalathil House, Thennilapuram, Alathur, Palakkad</div>
-          <a class="fam-phone" href="tel:+919633918710">96339 18710</a> · <a class="fam-phone" href="tel:+918848809650">88488 09650</a>
           <div class="family-divider" style="margin-top:20px;"></div>
         </div>
         <div class="family-block reveal">
@@ -1203,22 +1216,22 @@ main.is-visible{ opacity:1; transition:opacity 1.2s var(--ease-soft); }
     </div>
   </section>
 
-  <!-- RSVP -->
-  <section id="rsvp" class="section bg-f bg-f-rsvp">
+  <!-- WISHES -->
+  <section id="wishes" class="section bg-f bg-f-rsvp">
     <div class="bg-layer" aria-hidden="true"></div>
     <div class="overlay overlay-dark" aria-hidden="true"></div>
     <div class="section-inner">
-      <div class="eyebrow reveal">RSVP</div>
-      <h2 class="section-title reveal">We Would Love to Have You With Us</h2>
-      <p class="body-text reveal" style="margin-top:14px;">Kindly let us know on WhatsApp if you'll be joining the celebration.</p>
-
-      <form class="rsvp-buttons reveal" id="rsvp-form">
-        <!-- Structured for future backend connection, e.g.:
-             fetch('/api/rsvp', { method:'POST', body: new FormData(form) }) -->
-        <button type="button" class="rsvp-btn yes" data-choice="yes" aria-pressed="false">Yes, I'll Be There</button>
-        <button type="button" class="rsvp-btn no" data-choice="no" aria-pressed="false">Unable to Attend</button>
+      <div class="eyebrow reveal">Blessings</div>
+      <h2 class="section-title reveal">Send Your Wishes</h2>
+      <p class="body-text reveal wish-lede">Shower your blessings and warm wishes<br>as we begin this new chapter together.</p>
+      <form class="wish-form reveal" id="wish-form" autocomplete="off">
+        <label class="wish-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="sr-only">Your name</span><input id="wish-name" maxlength="40" placeholder="Your Name *" required></label>
+        <label class="wish-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span class="sr-only">Your wishes</span><textarea id="wish-text" rows="2" maxlength="300" placeholder="Write your wishes here… *" required></textarea></label>
+        <button class="btn wish-send" type="submit"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 11L22 2l-9 20-2-9z"/></svg><span>Send Wishes</span></button>
       </form>
-      <p class="rsvp-response" id="rsvp-response"></p>
+      <div class="ornament-divider reveal" style="margin-top:34px;"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+      <h3 class="section-title reveal wish-list-title">Blessings &amp; Wishes</h3>
+      <div class="wish-list" id="wish-list"><p class="wish-empty">Your wishes will appear here.</p></div>
     </div>
   </section>
 
@@ -1432,27 +1445,31 @@ main.is-visible{ opacity:1; transition:opacity 1.2s var(--ease-soft); }
   setInterval(tickCountdowns, 1000);
 
   /* ---------------------------------------------------------
-     3. RSVP INTERACTION (frontend only — ready for backend wiring)
+     3. SEND YOUR WISHES (kept on this device only)
   --------------------------------------------------------- */
-  var rsvpForm = document.getElementById('rsvp-form');
-  var rsvpResponse = document.getElementById('rsvp-response');
-  if(rsvpForm){
-    rsvpForm.addEventListener('click', function(e){
-      var btn = e.target.closest('.rsvp-btn');
-      if(!btn) return;
-      rsvpForm.querySelectorAll('.rsvp-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-      btn.setAttribute('aria-pressed','true');
-      var choice = btn.getAttribute('data-choice');
-      rsvpResponse.textContent = choice === 'yes'
-        ? 'Thank you — we can\'t wait to celebrate with you.'
-        : 'Thank you for letting us know. You will be missed.';
-      rsvpResponse.classList.add('show');
-      var msg = choice === 'yes'
-        ? 'Hi! I will be attending the wedding of Arunima & Gokul on 24 January 2027.'
-        : 'Hi! Sorry, I will not be able to attend the wedding of Arunima & Gokul on 24 January 2027. Best wishes!';
-      window.open('https://wa.me/919633918710?text=' + encodeURIComponent(msg), '_blank');
-      // Future backend hook:
-      // fetch('/api/rsvp', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ choice: choice }) });
+  var wishForm = document.getElementById('wish-form');
+  var wishList = document.getElementById('wish-list');
+  var WKEY = 'ag-site-wishes';
+  function escHtml(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function loadWishes(){ try{ return JSON.parse(localStorage.getItem(WKEY) || '[]'); }catch(e){ return []; } }
+  function renderWishes(){
+    var w = loadWishes(); if(!w.length) return;
+    wishList.innerHTML = w.map(function(x){
+      return '<div class="wish"><span class="wish-av">' + escHtml(x.n.charAt(0).toUpperCase()) + '</span><div><b>' + escHtml(x.n) + '</b><p>' + escHtml(x.t) + '</p></div></div>';
+    }).join('');
+  }
+  if(wishForm){
+    renderWishes();
+    wishForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var n = document.getElementById('wish-name').value.trim();
+      var t = document.getElementById('wish-text').value.trim();
+      if(!n || !t) return;
+      var w = loadWishes(); w.unshift({ n:n, t:t });
+      try{ localStorage.setItem(WKEY, JSON.stringify(w.slice(0,20))); }catch(err){}
+      renderWishes(); wishForm.reset();
+      var lbl = wishForm.querySelector('.wish-send span'); var old = lbl.textContent;
+      lbl.textContent = 'Thank You!'; setTimeout(function(){ lbl.textContent = old; }, 2200);
     });
   }
 
